@@ -1,0 +1,13 @@
+venv/
+.venv/
+.edu-env/
+__pycache__/
+*.py[cod]
+.env*
+.streamlit/secrets.toml
+*.csv
+*.pkl
+*.joblib
+*.log
+*.png
+.DS_Store
