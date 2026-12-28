@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduPredict · Exam score estimator</title>
+<meta name="description" content="Explore how attendance, study hours and past scores relate to an estimated exam score.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 36 36" width="38" height="38" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#8664f6"/><path d="m5 15 13-6 13 6-13 6zM10 20v5q8 5 16 0v-5l-8 4z" fill="#fff"/><path d="M30 16v8" stroke="#fff" stroke-width="2"/></svg>EduPredict</div>
+<button id="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-6m0-4v1"/></svg>About the model</button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<svg class="art" viewBox="0 0 320 175" aria-hidden="true">
+<defs>
+<linearGradient id="book" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cec3ff"/></linearGradient>
+<linearGradient id="cap" x2="1" y2=".3"><stop stop-color="#1c1a54"/><stop offset="1" stop-color="#5647b9"/></linearGradient>
+</defs>
+<g fill="none" stroke="#e7deff" opacity=".27"><circle cx="181" cy="83" r="144"/><circle cx="181" cy="83" r="117"/><circle cx="181" cy="83" r="90"/></g>
+<g transform="translate(15 3)"><ellipse fill="#3e2a9d" opacity=".34" cx="158" cy="143" rx="105" ry="11"/>
+<path d="m65 114 121-23 72 21v15l-126 23-67-20q-8-6 0-16" fill="#2d247d"/>
+<path d="m132 136 123-23v11l-123 23z" fill="url(#book)"/><path d="m65 114 122-26 71 22-126 24z" fill="#ac9aff"/>
+<path d="m89 96 121-17 39 20q5 7-1 14l-110 16-49-18z" fill="#352579"/>
+<path d="m92 99 46 18v10l-46-18z" fill="url(#book)"/><path d="m89 96 114-18 46 21-111 17z" fill="#f6b95c"/>
+<path d="m109 58-1 28q48 36 101 0l-2-29z" fill="url(#cap)"/>
+<path d="m76 55 86-33 82 31-83 35z" fill="#281c62"/><path d="m76 50 86-33 82 32-83 33z" fill="url(#cap)" stroke="#ae9efc" stroke-width="1.6"/>
+<path d="m161 50 54 12 1 33" fill="none" stroke="#ffcc6a" stroke-width="3"/><circle cx="161" cy="49" r="5" fill="#ffe198"/><path d="m216 83-6 16q6 5 13-1z" fill="#ffce69"/><circle cx="216" cy="83" r="4" fill="#fff0b7"/></g>
+<g fill="#efe9ff"><path d="m73 53 3 9 9 3-9 3-3 9-3-9-9-3 9-3zm205 29 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="88" cy="30" r="2"/><circle cx="266" cy="40" r="3"/></g></svg>
+<div><h1>Student performance prediction</h1><p>Adjust three inputs to see how your estimated exam score changes.</p></div>
+</section>
+<div class="cols">
+<section class="card inputs">
+<div class="row"><h2>Student details</h2><button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Reset</button></div>
+<div class="field"><label for="hours">Study hours per week</label><output for="hours">16 h</output><input type="range" min="1" max="44" value="16" id="hours"><small>1 h</small><small>44 h</small></div>
+<div class="field"><label for="attendance">Attendance</label><output for="attendance">69%</output><input type="range" min="60" max="100" value="69" id="attendance"><small>60%</small><small>100%</small></div>
+<div class="field"><label for="previous">Previous exam score</label><output for="previous">61</output><input type="range" min="50" max="100" value="61" id="previous"><small>50</small><small>100</small></div>
+</section>
+<section class="card result"><h2>Predicted exam score</h2>
+<div class="dial"><svg viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="105"/><circle id="arc" cx="120" cy="120" r="105" pathLength="100" stroke-dasharray="0 100"/></svg>
+<div class="score"><strong id="value" aria-live="polite">—</strong><span>out of 100</span></div></div>
+<div class="change" id="change"></div><p id="hint"></p>
+</section></div>
+<details><summary>How does this model work?</summary><p id="formula"></p><p>The model fits a straight-line relationship between each input and the exam score. These estimates describe patterns in a dataset. They cannot guarantee a result or determine how a student should be graded.</p></details>
+<footer><span>EduPredict by Sanjay Bhukya</span><span>Multiple linear regression</span></footer>
+</main>
+<dialog id="about"><div class="row"><h2>About the model</h2><button aria-label="Close" id="close">×</button></div>
+<p>EduPredict uses a scikit-learn regression model trained on 5,284 records. Another 1,322 records were kept aside for testing.</p>
+<div class="metric"><b>1.33 marks</b><span>Mean absolute error on the test set</span></div>
+<p>Predicting the training average for everyone resulted in an error of 2.76 marks. Individual errors can be larger than the average.</p>
+<p>All calculations happen in your browser. Your inputs are never uploaded.</p></dialog>
+</body></html>
